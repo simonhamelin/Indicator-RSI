@@ -1,43 +1,37 @@
-# Indicateur de Trading RSI
+# Indicateur RSI avec alertes (MetaTrader 5)
 
-# Description
-Cet indicateur de trading utilise le Relative Strength Index (RSI) pour aider les traders à identifier les conditions de surachat et de survente dans les marchés financiers. Le RSI est un oscillateur de momentum qui mesure la vitesse et le changement des mouvements de prix.
+Indicateur RSI avec alertes pour MetaTrader 5, écrit en MQL5. Ce dépôt (août 2024) reprend l'indicateur « RSI With Alert » d'EarnForex, version 1.05 ([EarnForex/RSI-with-Alert](https://github.com/EarnForex/RSI-with-Alert), licence [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)), avec ses fichiers `Include` et son icône. Seule modification : les notifications (`EnableNotify`, `SendApp`) sont activées par défaut.
 
-# Fonctionnalités
-•	Calcul du RSI sur une période définie.
+## Fonctionnalités
 
-•	Affichage des niveaux de surachat et de survente.
+- RSI dans une fenêtre séparée, avec période, prix appliqué et niveaux de surachat (70) et de survente (30) réglables.
+- Signal quand le RSI sort des limites ou quand il y revient (au choix), sur la bougie en cours ou sur la dernière bougie close.
+- Alerte MetaTrader, notification mobile et e-mail, activables séparément.
+- Flèches d'achat et de vente dessinées sur le graphique (code, taille et couleur réglables).
 
-•	Génération de signaux d'achat et de vente basés sur les niveaux du RSI.
+## Points techniques (code d'origine EarnForex)
 
-•	Interface utilisateur interactive pour visualiser les signaux sur les graphiques.
+- RSI calculé par le terminal (`iRSI`) et lu avec `CopyBuffer`, sur les 500 dernières bougies au plus (`BarsToScan`).
+- Notifications par les fonctions natives `Alert`, `SendNotification` et `SendMail`, avec message d'erreur si l'envoi échoue.
+- Flèches de signal créées comme objets graphiques (`ObjectCreate`, `OBJ_ARROW`).
+- Codes d'erreur MT5 traduits en texte dans `Include/MQLTA ErrorHandling.mqh`.
 
-# Installation
-Clonez ce dépôt et installez les dépendances requises. Assurez-vous d'avoir metaEditor et Metatrader5
+## Arborescence
 
-# Utilisation
-1.	Configuration : Modifiez les paramètres du RSI, tels que la période sur l’interface
-2.	Exécution : Lancez le script principal pour générer les signaux de trading.
-3.	Analyse des Résultats : Les signaux d'achat et de vente seront affichés dans les graphiques générés, et les alertes seront envoyer sur l'appareil
+```
+Indicators/MQLTA MT5 RSI With Alert.mq5   # l'indicateur
+Include/MQLTA ErrorHandling.mqh           # messages d'erreur MT5
+Include/MQLTA Utils.mqh                   # fonctions utilitaires
+Files/EF-Icon-64x64px.ico                 # icône de l'indicateur
+```
 
-# Exemples
-Voici un exemple de sortie du script avec des signaux générés :
-Paramètres
-•	Période RSI : La période utilisée pour calculer le RSI (par exemple, 14 jours).
-•	Niveau de Surachat : Valeur au-dessus de laquelle le marché est considéré comme suracheté (par exemple, 70).
-•	Niveau de Survente : Valeur en-dessous de laquelle le marché est considéré comme survendu (par exemple, 30).
+## Installation
 
-# Contribution
-Les contributions sont les bienvenues ! Pour contribuer :
-1.	Forkez le dépôt.
-2.	Créez une branche (git checkout -b feature/nom-de-la-fonctionnalité).
-3.	Commitez vos changements (git commit -am 'Ajoute une nouvelle fonctionnalité').
-4.	Poussez la branche (git push origin feature/nom-de-la-fonctionnalité).
-5.	Ouvrez une Pull Request.
-   
-# Auteur
-•	Simon Hamelin
+1. Dans MetaTrader 5, ouvrez le dossier de données (Fichier > Ouvrir le dossier des données), puis le dossier `MQL5`.
+2. Copiez `Indicators/`, `Include/` et `Files/` dans les dossiers du même nom sous `MQL5`.
+3. Ouvrez `MQLTA MT5 RSI With Alert.mq5` dans MetaEditor et compilez-le (F7).
+4. Faites glisser l'indicateur sur un graphique et réglez ses paramètres.
 
-# Contact
-Pour toute question ou problème, veuillez ouvrir une issue sur GitHub ou me contacter directement à l'adresse suivante : simon.hamelin11@gmail.com
+## Licence
 
+Code d'EarnForex sous licence Apache 2.0 ; voir le dépôt d'origine.
